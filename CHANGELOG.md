@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.2 - 2026-12-20
+
+- ModSecurity rule 1023 compiles under PCRE2 8-bit (libmodsecurity 3.0.17+): the fullwidth full stop is written as its UTF-8 bytes instead of `\x{ff0e}`, which the strict PCRE2 build rejects and which stopped nginx from starting.
+- nginx drops an unmatched Host or TLS SNI connection instead of serving the app, so the site answers only on its own domain.
+- `undici` updated to 8.14.1 and the `tar` override raised to 8.x, clearing the high and critical npm audit advisories.
+
 ## 4.1.1 - 2026-08-30
 
 Security and correctness hardening.
